@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ian Store — Akun Premium Alight Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#070a16;
+    --bg-1:#0e1326;
+    --bg-2:#141a33;
+    --line:rgba(140,160,255,0.14);
+    --text-0:#f3f5ff;
+    --text-1:#aab1d6;
+    --text-2:#6f76a0;
+    --blue:#4f7cff;
+    --cyan:#1fd6ff;
+    --violet:#9b6bff;
+    --grad: linear-gradient(120deg,var(--blue),var(--cyan));
+    --grad-2: linear-gradient(120deg,var(--violet),var(--blue));
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(79,124,255,0.18), transparent 60%),
+      radial-gradient(700px 500px at 0% 20%, rgba(31,214,255,0.10), transparent 60%),
+      var(--bg-0);
+    color:var(--text-0);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cyan);
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
+  .gradient-text{
+    background:var(--grad);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .glass{
+    background:linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+    border:1px solid var(--line);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border-radius:18px;
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(7,10,22,0.72);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;}
+  .logo-mark{
+    width:34px;height:34px;border-radius:10px;
+    background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 24px rgba(79,124,255,0.45);
+    font-size:16px;font-weight:700;color:#06091a;
+  }
+  .nav-links{display:flex;gap:32px;font-size:14px;color:var(--text-1);}
+  .nav-links a:hover{color:var(--text-0);}
+  .nav-cta{
+    background:var(--grad);color:#06091a;font-weight:600;font-size:14px;
+    padding:10px 18px;border-radius:10px;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.08) inset;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(79,124,255,0.35);}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--text-0);width:38px;height:38px;font-size:18px;}
+
+  /* HERO */
+  .hero{padding:90px 0 60px;position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero h1{font-size:48px;line-height:1.08;margin:18px 0 18px;font-weight:700;}
+  .hero p.sub{font-size:17px;color:var(--text-1);max-width:480px;line-height:1.6;margin-bottom:30px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--grad);color:#06091a;font-weight:600;font-size:15px;
+    padding:14px 24px;border-radius:12px;border:none;cursor:pointer;
+    box-shadow:0 10px 30px rgba(79,124,255,0.3);
+    transition:transform .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid var(--line);color:var(--text-0);font-weight:600;font-size:15px;
+    padding:14px 24px;border-radius:12px;background:rgba(255,255,255,0.02);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .btn-ghost:hover{border-color:rgba(140,160,255,0.4);background:rgba(255,255,255,0.05);}
+
+  /* SIGNATURE: timeline mockup */
+  .editor-mock{padding:20px;}
+  .editor-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  .editor-dots{display:flex;gap:6px;}
+  .editor-dots span{width:9px;height:9px;border-radius:50%;background:var(--text-2);opacity:.5;}
+  .editor-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-2);}
+  .preview{
+    height:150px;border-radius:12px;margin-bottom:16px;
+    background:
+      linear-gradient(135deg, rgba(79,124,255,0.35), rgba(155,107,255,0.25) 40%, rgba(31,214,255,0.3)),
+      var(--bg-2);
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .preview::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 26px);
+  }
+  .play-icon{
+    width:46px;height:46px;border-radius:50%;background:rgba(7,10,22,0.55);
+    border:1px solid rgba(255,255,255,0.25);
+    display:flex;align-items:center;justify-content:center;z-index:1;
+  }
+  .play-icon::after{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:3px;}
+  .render-row{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-2);margin-bottom:8px;}
+  .render-row b{color:var(--cyan);font-weight:500;}
+  .render-bar{height:6px;border-radius:6px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:18px;}
+  .render-bar i{display:block;height:100%;width:78%;background:var(--grad);border-radius:6px;animation:fill 3.2s ease-in-out infinite alternate;}
+  @keyframes fill{0%{width:35%;}100%{width:92%;}}
+  .clips{display:flex;gap:5px;}
+  .clip{flex:1;height:36px;border-radius:6px;position:relative;overflow:hidden;}
+  .clip:nth-child(1){background:linear-gradient(160deg,#4f7cff,#22305f);}
+  .clip:nth-child(2){background:linear-gradient(160deg,#9b6bff,#2a2050);}
+  .clip:nth-child(3){background:linear-gradient(160deg,#1fd6ff,#103a4a);}
+  .clip:nth-child(4){background:linear-gradient(160deg,#4f7cff,#9b6bff);}
+  .clip:nth-child(5){background:linear-gradient(160deg,#1fd6ff,#4f7cff);}
+  .playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:42%;box-shadow:0 0 8px #fff;}
+
+  /* STATS */
+  .stats{padding:30px 0 70px;}
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .stat{background:var(--bg-1);padding:28px 20px;text-align:center;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;}
+  .stat .lbl{font-size:13px;color:var(--text-1);margin-top:4px;}
+
+  section{padding:80px 0;}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 50px;}
+  .section-head h2{font-size:34px;margin-top:14px;font-weight:700;}
+  .section-head p{color:var(--text-1);margin-top:12px;font-size:15px;line-height:1.6;}
+
+  /* PRODUCTS */
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .card{
+    padding:26px 22px;display:flex;flex-direction:column;position:relative;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(140,160,255,0.35);}
+  .card.featured{border-color:rgba(79,124,255,0.5);box-shadow:0 0 0 1px rgba(79,124,255,0.25), 0 20px 50px rgba(79,124,255,0.12);}
+  .badge{
+    position:absolute;top:-12px;right:20px;
+    background:var(--grad);color:#06091a;font-size:11px;font-weight:700;
+    padding:5px 12px;border-radius:20px;letter-spacing:.02em;
+  }
+  .card .pkg-name{font-size:13px;color:var(--text-2);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;}
+  .card .pkg-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin:8px 0 14px;}
+  .card .price{font-size:30px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+  .card .price span{font-size:13px;color:var(--text-2);font-weight:400;font-family:'Inter',sans-serif;}
+  .card ul{list-style:none;margin:20px 0 26px;display:flex;flex-direction:column;gap:11px;flex-grow:1;}
+  .card li{font-size:13.5px;color:var(--text-1);display:flex;gap:9px;align-items:flex-start;line-height:1.4;}
+  .check{
+    flex-shrink:0;width:16px;height:16px;border-radius:50%;
+    background:rgba(31,214,255,0.15);color:var(--cyan);
+    display:flex;align-items:center;justify-content:center;font-size:10px;margin-top:1px;
+  }
+  .card button{
+    width:100%;padding:12px;border-radius:10px;border:none;cursor:pointer;
+    font-weight:600;font-size:14px;font-family:'Inter',sans-serif;
+  }
+  .card .order-btn{background:var(--grad);color:#06091a;box-shadow:0 8px 20px rgba(79,124,255,0.25);}
+  .card .order-btn:hover{transform:scale(1.02);}
+
+  /* HOW TO ORDER */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .step{padding:26px 22px;}
+  .step .step-num{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--cyan);font-weight:600;}
+  .step h3{font-size:17px;margin:14px 0 8px;}
+  .step p{font-size:13.5px;color:var(--text-1);line-height:1.55;}
+
+  /* TESTIMONIALS */
+  .testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .testi{padding:24px 22px;}
+  .stars{color:#ffc94d;font-size:14px;letter-spacing:2px;margin-bottom:14px;}
+  .testi p{font-size:14px;color:var(--text-1);line-height:1.6;margin-bottom:18px;}
+  .testi-author{display:flex;align-items:center;gap:10px;}
+  .avatar{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--grad-2);display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:700;color:#06091a;
+  }
+  .testi-author .name{font-size:13.5px;font-weight:600;}
+  .testi-author .role{font-size:12px;color:var(--text-2);}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+  .faq-item{padding:0 22px;}
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 0;cursor:pointer;font-weight:600;font-size:15px;
+  }
+  .faq-q .icon{color:var(--cyan);font-size:18px;transition:transform .2s ease;}
+  .faq-item.open .faq-q .icon{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-a p{padding-bottom:20px;color:var(--text-1);font-size:14px;line-height:1.6;}
+
+  /* CTA BAND */
+  .cta-band{
+    text-align:center;padding:64px 40px;
+    background:
+      radial-gradient(500px 250px at 50% 0%, rgba(79,124,255,0.25), transparent 70%),
+      var(--bg-2);
+    border:1px solid var(--line);border-radius:24px;
+  }
+  .cta-band h2{font-size:30px;margin-bottom:12px;}
+  .cta-band p{color:var(--text-1);margin-bottom:26px;}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:50px 0 30px;}
+  .footer-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:34px;}
+  .footer-col h4{font-size:13px;color:var(--text-2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;font-family:'JetBrains Mono',monospace;font-weight:500;}
+  .footer-col a, .footer-col p{display:block;font-size:14px;color:var(--text-1);margin-bottom:9px;}
+  .footer-col a:hover{color:var(--text-0);}
+  .footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--text-2);}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:200;
+    width:58px;height:58px;border-radius:50%;
+    background:linear-gradient(135deg,#25D366,#128C7E);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(37,211,102,0.45);
+    border:none;cursor:pointer;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(37,211,102,0.45);}50%{box-shadow:0 10px 40px rgba(37,211,102,0.7);}}
+  .wa-float svg{width:28px;height:28px;}
+
+  @media (max-width:980px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:36px;}
+    .products{grid-template-columns:1fr;}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .testi-row{grid-template-columns:1fr;}
+    .stats-row{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .products{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .hero{padding:60px 0 40px;}
+    section{padding:56px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><div class="logo-mark">IS</div>Ian Store</div>
+    <div class="nav-links">
+      <a href="#produk">Produk</a>
+      <a href="#cara-order">Cara Order</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#produk" class="nav-cta">Order Sekarang</a>
+    <button class="burger">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Akun Alight Motion Premium</span>
+      <h1>Edit video tanpa<br><span class="gradient-text">batas & watermark.</span></h1>
+      <p class="sub">Ian Store menyediakan akun Alight Motion Pro resmi — semua effect, preset, dan export premium langsung terbuka. Proses cepat, garansi replace, dibayar lewat chat WhatsApp.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">Lihat Paket</button>
+        <a class="btn-ghost" href="#" onclick="orderWA('Tanya-tanya dulu','-')">Chat Admin</a>
+      </div>
+    </div>
+    <div class="glass editor-mock">
+      <div class="editor-top">
+        <div class="editor-dots"><span></span><span></span><span></span></div>
+        <div class="editor-label">alight_motion_pro.aep</div>
+      </div>
+      <div class="preview"><div class="play-icon"></div></div>
+      <div class="render-row"><span>Render Preview</span><b>4K · 60FPS</b></div>
+      <div class="render-bar"><i></i></div>
+      <div class="clips">
+        <div class="clip"></div><div class="clip"></div><div class="clip"></div><div class="clip"></div><div class="clip"></div>
+        <div class="playhead"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats wrap">
+  <div class="stats-row">
+    <div class="stat"><div class="num gradient-text">5.000+</div><div class="lbl">Akun Terjual</div></div>
+    <div class="stat"><div class="num gradient-text">99%</div><div class="lbl">Transaksi Sukses</div></div>
+    <div class="stat"><div class="num gradient-text">&lt;10 Menit</div><div class="lbl">Proses Pengiriman</div></div>
+  </div>
+</div>
+
+<section id="produk">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Pilih Paket</span>
+      <h2>Paket Akun Alight Motion</h2>
+      <p>Semua paket sudah unlock fitur premium penuh. Tinggal pilih durasi, klik pesan, dan akun langsung diproses lewat WhatsApp.</p>
+    </div>
+    <div class="products">
+
+      <div class="card glass">
+        <div class="pkg-name">Sharing</div>
+        <div class="pkg-title">Hemat Rame-rame</div>
+        <div class="price">Rp2rb <span>/ 1 tahun</span></div>
+        <ul>
+          <li><span class="check">✓</span>1 akun dipakai bareng 1-4 orang</li>
+          <li><span class="check">✓</span>Semua effect & preset premium</li>
+          <li><span class="check">✓</span>Export tanpa watermark</li>
+          <li><span class="check">✓</span>Masa aktif 1 tahun penuh</li>
+        </ul>
+        <button class="order-btn" onclick="orderWA('Paket Sharing 1-4 Orang (1 Tahun)','2.000')">Pesan via WhatsApp</button>
+      </div>
+
+      <div class="card glass featured">
+        <span class="badge">Paling Laris</span>
+        <div class="pkg-name">Pribadi</div>
+        <div class="pkg-title">Email dari Admin</div>
+        <div class="price">Rp7rb <span>/ 1 tahun</span></div>
+        <ul>
+          <li><span class="check">✓</span>Akun pribadi, tidak sharing</li>
+          <li><span class="check">✓</span>Email disiapkan oleh admin</li>
+          <li><span class="check">✓</span>Export 4K tanpa watermark</li>
+          <li><span class="check">✓</span>Masa aktif 1 tahun penuh</li>
+        </ul>
+        <button class="order-btn" onclick="orderWA('Paket Pribadi - Email dari Admin (1 Tahun)','7.000')">Pesan via WhatsApp</button>
+      </div>
+
+      <div class="card glass">
+        <div class="pkg-name">Pribadi</div>
+        <div class="pkg-title">Email Sendiri</div>
+        <div class="price">Rp11rb <span>/ 1 tahun</span></div>
+        <ul>
+          <li><span class="check">✓</span>Akun pribadi pakai email kamu sendiri</li>
+          <li><span class="check">✓</span>Full kontrol & paling aman</li>
+          <li><span class="check">✓</span>Export 4K tanpa watermark</li>
+          <li><span class="check">✓</span>Masa aktif 1 tahun penuh</li>
+        </ul>
+        <button class="order-btn" onclick="orderWA('Paket Pribadi - Email dari User (1 Tahun)','11.000')">Pesan via WhatsApp</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="cara-order">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Alur Pemesanan</span>
+      <h2>Cara Order, 4 Langkah Selesai</h2>
+      <p>Semua transaksi diproses manual lewat WhatsApp supaya kamu bisa tanya-tanya dulu sebelum bayar.</p>
+    </div>
+    <div class="steps">
+      <div class="step glass">
+        <div class="step-num">01</div>
+        <h3>Pilih Paket</h3>
+        <p>Tentukan durasi akun yang kamu butuhkan di atas, sesuaikan budget dan kebutuhan editing.</p>
+      </div>
+      <div class="step glass">
+        <div class="step-num">02</div>
+        <h3>Klik Pesan</h3>
+        <p>Tombol "Pesan via WhatsApp" otomatis membuka chat ke admin dengan detail paket terisi.</p>
+      </div>
+      <div class="step glass">
+        <div class="step-num">03</div>
+        <h3>Konfirmasi & Bayar</h3>
+        <p>Admin kirim rincian rekening/e-wallet, kamu transfer sesuai nominal paket yang dipilih.</p>
+      </div>
+      <div class="step glass">
+        <div class="step-num">04</div>
+        <h3>Akun Dikirim</h3>
+        <p>Email & password akun premium dikirim langsung ke chat, biasanya kurang dari 10 menit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimoni">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Kata Mereka</span>
+      <h2>Dipercaya Ratusan Editor</h2>
+    </div>
+    <div class="testi-row">
+      <div class="testi glass">
+        <div class="stars">★★★★★</div>
+        <p>"Proses cepat banget, kurang dari 5 menit akun udah aktif. Effect premiumnya lengkap buat konten TikTok aku."</p>
+        <div class="testi-author">
+          <div class="avatar">RD</div>
+          <div><div class="name">Rendi D.</div><div class="role">Content Creator</div></div>
+        </div>
+      </div>
+      <div class="testi glass">
+        <div class="stars">★★★★★</div>
+        <p>"Sempat akun bermasalah, langsung di-replace tanpa ribet. Admin Ian Store responsif banget."</p>
+        <div class="testi-author">
+          <div class="avatar">SN</div>
+          <div><div class="name">Sinta N.</div><div class="role">Video Editor</div></div>
+        </div>
+      </div>
+      <div class="testi glass">
+        <div class="stars">★★★★★</div>
+        <p>"Ambil paket lifetime, worth it banget buat yang sering edit. Ga pernah keluar masuk lagi soal watermark."</p>
+        <div class="testi-author">
+          <div class="avatar">FA</div>
+          <div><div class="name">Fajar A.</div><div class="role">Freelancer</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Pertanyaan Umum</span>
+      <h2>FAQ</h2>
+    </div>
+    <div class="faq glass">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Akun yang dijual sharing atau pribadi?</span><span class="icon">+</span></div>
+        <div class="faq-a"><p>Tergantung paket. Paket Sharing dipakai bareng 1-4 orang dalam 1 akun, sedangkan paket Pribadi (Email Admin & Email Sendiri) khusus untuk kamu sendiri tanpa berbagi dengan orang lain.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Aman tidak dipakai untuk konten komersial?</span><span class="icon">+</span></div>
+        <div class="faq-a"><p>Aman. Akun yang dijual adalah akun premium resmi Alight Motion, bukan modifikasi aplikasi (mod apk), jadi hasil export tetap orisinal dan bebas watermark.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Kalau akun tiba-tiba logout, gimana?</span><span class="icon">+</span></div>
+        <div class="faq-a"><p>Tinggal chat admin dengan bukti pembelian, akun akan direplace sesuai masa garansi paket yang kamu ambil tanpa biaya tambahan.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Metode pembayaran apa saja yang diterima?</span><span class="icon">+</span></div>
+        <div class="faq-a"><p>Pembayaran dikonfirmasi langsung lewat chat WhatsApp admin — bisa transfer bank atau e-wallet, rincian akan diberikan setelah kamu klik tombol pesan.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Siap upgrade hasil editmu?</h2>
+      <p>Chat admin sekarang, akun premium siap dipakai dalam hitungan menit.</p>
+      <button class="btn-primary" onclick="orderWA('Tanya-tanya dulu','-')">Chat Admin Sekarang</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="footer-col" style="max-width:260px;">
+        <div class="logo" style="margin-bottom:14px;"><div class="logo-mark">IS</div>Ian Store</div>
+        <p>Toko akun Alight Motion Premium terpercaya. Proses cepat, garansi jelas, transaksi aman lewat WhatsApp.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <a href="#produk">Produk</a>
+        <a href="#cara-order">Cara Order</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <a href="#" onclick="orderWA('Tanya-tanya dulu','-')">WhatsApp: 0857-8524-7078</a>
+        <p>Setiap Hari · 08.00 – 22.00 WIB</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ian Store. Semua hak dilindungi.</span>
+      <span>Bukan afiliasi resmi Alight Motion Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="wa-float" onclick="orderWA('Tanya-tanya dulu','-')" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white"><path d="M16.003 3C9.37 3 4 8.37 4 15.003c0 2.65.86 5.1 2.32 7.09L4.99 28l5.07-1.32a11.94 11.94 0 0 0 5.94 1.59h.005c6.63 0 12-5.37 12-12.003C27.998 8.37 22.63 3 16.003 3zm0 21.76c-1.86 0-3.62-.5-5.13-1.43l-.37-.22-3.81.99 1.02-3.71-.24-.38a9.7 9.7 0 0 1-1.5-5.18c0-5.41 4.4-9.81 9.81-9.81s9.81 4.4 9.81 9.81-4.4 9.92-9.59 9.92zm5.41-7.36c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.91-2.18-.24-.58-.48-.5-.66-.51h-.56c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.2 5.08 4.48.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.75-.71 2-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.57-.35z"/></svg>
+</button>
+
+<script>
+  function orderWA(pkgName, price){
+    const phone = '6285785247078';
+    let msg;
+    if(price === '-'){
+      msg = `Halo Ian Store, saya mau tanya-tanya soal akun Alight Motion Premium.`;
+    } else {
+      msg = `Halo Ian Store, saya mau order ${pkgName} - Rp${price}. Mohon info selanjutnya kak.`;
+    }
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  function toggleFaq(el){
+    const item = el.parentElement;
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>{
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  document.querySelector('.burger').addEventListener('click', ()=>{
+    const links = document.querySelector('.nav-links');
+    if(links.style.display === 'flex'){
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex;position:absolute;top:64px;left:0;right:0;background:#0e1326;flex-direction:column;padding:18px 24px;gap:18px;border-bottom:1px solid var(--line);';
+    }
+  });
+</script>
+
+</body>
+</html>
